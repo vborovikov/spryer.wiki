@@ -2,13 +2,13 @@
 
 This document outlines the rules and conventions for organizing pragmas within SQL files that are intended to be parsed and loaded by the `DbScriptMap` class. Pragmas are special directives used to provide metadata and instructions for how the SQL scripts should be interpreted.
 
-## 1. Pragma Marker:
+## 1. Pragma Marker
 
 - All pragmas must begin with the `"--@"` marker. This marker signifies the start of a pragma directive.
 - The pragma marker must be at the beginning of the line.
 - There must be new line character before the marker
 
-## 2. Pragma Format:
+## 2. Pragma Format
 
 After the `"--@"` marker, the pragma follows the format:
 ```plaintext 
@@ -19,7 +19,7 @@ After the `"--@"` marker, the pragma follows the format:
   * `<pragma_meta>`: This is optional metadata associated with the pragma. Its structure depends on the specific pragma. It can be empty. it could contain the name of the script, and/or list of parameters.
   * `<pragma_data>`: This is the actual body of the script when pragma name is `script`, or content of `version` pragma.
 
-## 3. Pragma Examples:
+## 3. Pragma Examples
 
 ### Script Pragma (Defining a Script):
 
@@ -92,14 +92,14 @@ ORDER BY Id;
   * `()`: No parameter are defined.
   * `SELECT ...`: SQL script body.
 
-## 4. Multiple Pragmas:
+## 4. Multiple Pragmas
 
 - Multiple pragmas can exist within a single SQL file.
 - Each pragma should be on a separate line, starting with the `"--@"` marker.
 - Pragma data should be separated by the new line character.
 - Any SQL code before the first pragma is ignored.
 
-## 5. Script Name and Parameters:
+## 5. Script Name and Parameters
 
 **Script Name**: The script name (defined in the `<pragma_meta>` of a `script`, `execute`, or `query` pragma) must be enclosed in double quotes if it contains spaces or special characters, otherwise it could be left without double quotes.
 
@@ -107,28 +107,28 @@ ORDER BY Id;
 
 **Parameters Definition**: parameter definition is optional, but if it defined, it should be inside round brackets `()`.
 
-## 6. Script Body (Data):
+## 6. Script Body (Data)
 
 - The SQL code associated with a script pragma is placed immediately after the `<pragma_data>` and is terminated by the next pragma marker or the end of the file.
 - The SQL code can contain multiple statements.
 
-## 7. Version Pragma:
+## 7. Version Pragma
 
 - The `version` pragma is used to specify the version of the entire script file.
 - The version number should be in the format `major.minor.patch.revision` (e.g., `1.0`, `1.2.3`, `2.5.1.0`).
 
-## 8. Comments:
+## 8. Comments
 
 - Standard SQL comments (`--` for single-line comments, `/* ... */` for multi-line comments) can be used within the SQL code as usual.
 - Multi-line comment must be closed with the `*/` to be valid.
 - If the pragma marker is inside the multi-line comment, it is ignored.
 
-## 9. Pragma Order:
+## 9. Pragma Order
 
 - There is no strict requirement on the order of pragmas in the file, except that the first pragma is treated as the start of a file.
 - If version pragma is declared after the first script, the version can be overwritten.
 
-## 10. Valid pragma names:
+## 10. Valid pragma names
 
 `version`\
 `script`\
@@ -147,14 +147,14 @@ ORDER BY Id;
 
 Any custom pragma that is not recognized as one of the valid names, will be added to the Pragmas dictionary, so it could be accessed by the script.
 
-## 12. General Recommendations:
+## 12. General Recommendations
 
 - Use clear and descriptive names for scripts.
 - Keep the format of pragmas consistent throughout your SQL files.
 - Use custom pragmas for any additional data.
 - Use the version pragma to keep track of changes to your script files.
 
-## Invalid examples:
+## Invalid examples
 
 ```sql 
 --@script My Stored Proc (@id int, @name varchar(255))
