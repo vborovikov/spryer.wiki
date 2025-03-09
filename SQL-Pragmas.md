@@ -35,7 +35,7 @@ END;
 ```
   * `script`: The pragma name indicating a script definition.
   * `MyStoredProc`: The name of the SQL script.
-  * `"(@id int, @name varchar(255))"`: The metadata specifying parameter definitions.
+  * `(@id int, @name varchar(255))`: The metadata specifying parameter definitions.
   * `CREATE PROCEDURE ... END;`: The SQL script text.
 
 ### Script pragma that does not require any parameters
@@ -130,8 +130,8 @@ ORDER BY Id;
 
 ## 10. Valid pragma names:
 
-`script`\
 `version`\
+`script`\
 `execute`\
 `execute-reader`\
 `execute-scalar`\
