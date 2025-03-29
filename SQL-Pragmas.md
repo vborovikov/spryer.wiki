@@ -6,7 +6,6 @@ This document outlines the rules and conventions for organizing pragmas within S
 
 - All pragmas must begin with the `"--@"` marker. This marker signifies the start of a pragma directive.
 - The pragma marker must be at the beginning of the line.
-- There must be new line character before the marker
 
 ## 2. Pragma Format
 
@@ -141,7 +140,9 @@ ORDER BY Id;
 `query-single`\
 `query-single-default`\
 `query-multiple`\
-`query-unbuffered`
+`query-unbuffered`\
+`query-text`\
+`query-json`
 
 ## 11. Custom pragmas
 
